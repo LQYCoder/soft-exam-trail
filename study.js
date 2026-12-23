@@ -129,7 +129,8 @@ const StudyHub = (() => {
         return `<article class="bank-row">
             <div><small>${item.label}　${stateLabel}</small><strong>${caption}</strong>
                 <div class="muted">${source(item)}</div></div>
-            <div class="actions">${extra}${variant}${trigger('one', review ? '重练' : '开始练习', item.id)}</div>
+            <div class="actions">${Tutor.link(item.id)}${extra}${variant}
+                ${trigger('one', review ? '重练' : '开始练习', item.id)}</div>
         </article>`;
     }
 
@@ -231,7 +232,8 @@ const StudyHub = (() => {
         const list = item.options?.map((text, index) => `<p>${LETTERS[index]}　${escapeText(text)}</p>`).join('') || '';
         openLesson(bankTitle(item), `<small>${source(item)}</small><p>${escapeText(item.stem)}</p>
             ${item.material || ''}${list}
-            <div class="feedback">${explanation(item, values || [], Boolean(values))}</div>`);
+            <div class="feedback">${explanation(item, values || [], Boolean(values))}</div>
+            ${Tutor.link(id)}`);
     }
 
     function drill(ids) {
@@ -247,7 +249,7 @@ const StudyHub = (() => {
         activeReview = null;
         const title = item.fields ? CATEGORIES[item.number - 1] : '基础知识 · 单项选择';
         openLesson(title, `<div class="muted">${item.label} · ${practiceIndex + 1} / ${practiceQueue.length}
-            <br>${source(item)}</div>${questionBody(item)}
+            <br>${source(item)}</div>${Tutor.link(item.id)}${questionBody(item)}
             <label class="unsure"><input type="checkbox" id="uncertain">不确定，加入复习</label>
             <div class="actions end">${trigger('grade', '提交答案', item.id, 'primary')}</div>
             <div id="drill-feedback" role="status"></div>`);
@@ -493,7 +495,7 @@ const StudyHub = (() => {
             const result = `${entry.points} / ${item.fields ? 15 : 1} 分`;
             return `<div class="bank-row"><div><strong>${label} ${item.number} · ${bankTitle(item)}</strong>
                 <small>${result} ${entry.flagged ? ' · 已标记' : ''}</small></div>
-                ${trigger('report-item', '逐题解析', item.id)}</div>`;
+                <div class="actions">${Tutor.link(item.id)}${trigger('report-item', '逐题解析', item.id)}</div></div>`;
         });
         const time = ExamKit.remainingText(state.submitted - state.started);
         return `<div class="page-title"><h1>模考报告</h1>
@@ -643,5 +645,5 @@ const StudyHub = (() => {
         }
     }
 
-    return { running, counts, bankPage, workbook, examPage, afterRender, refresh };
+    return { running, counts, drill, bankPage, workbook, examPage, afterRender, refresh };
 })();

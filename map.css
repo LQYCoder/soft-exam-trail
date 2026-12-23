@@ -1,0 +1,200 @@
+/* 将图解课放在诊断旁边，首屏和题目都能直接进入。 */
+.hero-learn, .question-tools, .study-guide, .study-guide > div, .study-guide label, .class-row {
+    display: flex;
+    align-items: center;
+}
+.hero-learn {
+    gap: 8px;
+    font-weight: 650;
+    padding: 11px 17px;
+    color: #116448;
+    background: #ffffffed;
+    border: 1px solid #d1e7d5;
+    border-radius: 13px;
+}
+.hero-learn:hover, .class-row:hover, .teaching-link:hover {
+    background: var(--wash);
+}
+.question-tools {
+    gap: 7px;
+}
+.teaching-link {
+    color: var(--green);
+    gap: 5px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+.topic .actions, .bank-row .actions {
+    flex-shrink: 1;
+    justify-content: flex-end;
+}
+.topic .actions button, .bank-row .actions button {
+    white-space: nowrap;
+}
+.topic > div:first-child {
+    min-width: 120px;
+}
+.study-guide {
+    margin-bottom: 22px;
+    gap: 24px;
+    background: linear-gradient(105deg, #e2f4e7, #f0f9eb);
+    border-color: #d8ebde;
+}
+.study-guide > div {
+    gap: 15px;
+    color: #145d42;
+}
+.study-guide > div > svg {
+    border-radius: 16px;
+    background: white;
+    box-sizing: content-box;
+    padding: 16px;
+    color: #198259;
+}
+.study-guide h2 {
+    margin-top: 4px;
+    font-size: 20px;
+    color: #143e2e;
+}
+.study-guide .primary {
+    white-space: nowrap;
+}
+.study-guide label {
+    width: min(100%, 326px);
+    margin-left: auto;
+    border-radius: 12px;
+    padding: 10px 13px;
+    gap: 10px;
+    background: white;
+    color: var(--green);
+    border: 1px solid #cfdfd6;
+}
+.study-guide input {
+    width: 100%;
+    min-width: 0;
+    outline: none;
+    font-size: 15px;
+    border: none;
+    color: var(--ink);
+    background: transparent;
+}
+.study-guide label:focus-within {
+    outline: 3px solid #2d9876;
+}
+.chapter-grid[hidden] {
+    display: none;
+}
+.chapter {
+    display: flex;
+    flex-direction: column;
+}
+.chapter strong {
+    width: 100%;
+}
+.chapter small {
+    flex: 1;
+    margin-bottom: 16px;
+}
+.chapter progress {
+    width: 100%;
+    background: #ecf1ed;
+    border-radius: 6px;
+    accent-color: var(--green);
+    border: 0;
+    height: 5px;
+    overflow: hidden;
+}
+.chapter progress::-webkit-progress-bar {
+    background: #ecf1ed;
+}
+.chapter progress::-webkit-progress-value {
+    background: var(--green);
+}
+.class-list {
+    margin: 10px 0 20px;
+}
+.class-row {
+    font-size: 15px;
+    padding: 12px 5px;
+    gap: 12px;
+    color: var(--green);
+    border-bottom: 1px solid var(--line);
+}
+.class-row small {
+    min-width: 60px;
+}
+.class-row strong {
+    color: var(--ink);
+    font-weight: 550;
+}
+.class-row > svg {
+    margin-left: auto;
+}
+#overlay a.primary {
+    color: white;
+}
+#overlay #model-result {
+    overflow-wrap: anywhere;
+}
+#overlay .actions:has([data-action="glm"]) button {
+    padding-inline: 12px;
+}
+
+@media (max-width: 1010px) {
+    .study-guide {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+    .study-guide label {
+        width: 100%;
+    }
+    .hero-actions > span {
+        display: none;
+    }
+    .topic .actions, .bank-row .actions {
+        gap: 5px;
+    }
+}
+
+@media (max-width: 650px) {
+    .hero-learn {
+        font-size: 14px;
+        padding: 9px 11px;
+        gap: 4px;
+    }
+    .hero-actions {
+        gap: 9px;
+    }
+    .topic .actions, .bank-row .actions {
+        justify-content: flex-start;
+    }
+    .study-guide > div {
+        flex: 1;
+        gap: 8px;
+    }
+    .study-guide > div > svg {
+        display: none;
+    }
+    .study-guide h2 {
+        font-size: 17px;
+    }
+    .study-guide small {
+        font-size: 12px;
+    }
+    .study-guide .primary {
+        font-size: 14px;
+        padding: 9px 10px;
+    }
+    .class-row {
+        gap: 5px;
+        font-size: 14px;
+    }
+    .question-tools button {
+        font-size: 13px;
+        gap: 3px;
+    }
+    .question-tools, .dialog-body .section-head:has(.question-tools) {
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+}

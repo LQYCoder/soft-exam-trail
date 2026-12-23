@@ -1,0 +1,940 @@
+/* 互动课页共享站点字体和按钮，只在教学容器内重设尺寸、间距与色彩。 */
+.lesson-page > .learn-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0 0 22px;
+}
+
+.learn-heading > a.quiet {
+    padding-inline: 0;
+    min-height: 34px;
+    color: var(--green);
+    font-size: 14px;
+}
+
+.learn-heading > span {
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid #ccd9ce;
+    color: #5f7367;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.learn-heading > h1 {
+    width: 100%;
+    color: #143f31;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.classroom {
+    --course-line: #d6e6da;
+    --course-ink: #194536;
+    --course-focus: #ffe2a1;
+    --course-focus-ink: #663804;
+    --course-lost: #fff0e8;
+    --course-lost-ink: #9b421d;
+    display: grid;
+    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+    gap: clamp(16px, 2vw, 24px);
+    align-items: start;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.classroom :is(.scene, .explanation, .challenge-text, .pitfall p, .feedback) {
+    text-wrap: pretty;
+}
+
+.classroom :is(.demonstration, .challenge) {
+    min-width: 0;
+    padding: clamp(18px, 2.2vw, 28px);
+    box-shadow: 0 4px 12px #1d462708;
+}
+
+.classroom .demonstration {
+    /* 同一课堂可能在整页左栏或窄弹窗中，按实际可用宽度折行。 */
+    container: lesson-board / inline-size;
+}
+
+.classroom .section-head {
+    flex-wrap: wrap;
+}
+
+.classroom .section-head > .quiet {
+    min-height: 36px;
+    padding: 5px 11px;
+    gap: 6px;
+    border-radius: 18px;
+    font-size: 14px;
+    color: var(--green);
+    background: var(--wash);
+}
+
+.classroom .scene {
+    margin-block: 12px 20px;
+    color: #324c42;
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.classroom button {
+    scroll-margin-block: 84px 18px;
+}
+
+/* 轨迹的圆点与标题共用一个焦点，三个步骤和四个步骤都在两端居中对齐。 */
+.classroom .frame-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    isolation: isolate;
+    margin: 0 -3px 14px;
+}
+
+.classroom [data-frame] {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 4px 3px;
+    border-radius: 10px;
+    color: #536a60;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.classroom [data-frame]:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 100%;
+    top: 19px;
+    z-index: -1;
+    height: 2px;
+    background: var(--course-line);
+}
+
+.classroom [data-frame]:has(~ [aria-current="step"])::after {
+    background: #83c5a2;
+}
+
+.classroom [data-frame] b {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    width: 32px;
+    background: #f1f6f1;
+    border: 1px solid var(--course-line);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px white;
+    font: 650 14px/1 system-ui, sans-serif;
+    transition: background-color .16s, box-shadow .16s;
+}
+
+.classroom [data-frame] span {
+    max-width: 100%;
+    text-wrap: balance;
+}
+
+.classroom [data-frame]:has(~ [aria-current="step"]) b {
+    border-color: #9bd2b5;
+    color: #196343;
+    background: #e6f5eb;
+}
+
+.classroom [data-frame][aria-current="step"] {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.classroom [data-frame][aria-current="step"] b {
+    border-color: var(--green);
+    color: white;
+    background: var(--green);
+    box-shadow: 0 0 0 4px #d7efdf;
+}
+
+/* 图解与推导相邻。点阵保持低对比，重点留给当前值、被排除的值和待推断的值。 */
+.classroom .frame-body {
+    border: 1px solid var(--course-line);
+    border-radius: 17px;
+    background: #f5faf5;
+}
+
+.classroom .illustration {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-height: 198px;
+    padding: 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    border-radius: 16px 16px 0 0;
+    background-color: #f5faf5;
+    background-image: radial-gradient(circle, #bfd9c690 1px, transparent 1.2px);
+    background-size: 16px 16px;
+    color: var(--course-ink);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+}
+
+.classroom .frame-body .explanation {
+    margin: 0;
+    padding: 15px 20px;
+    border-top: 1px solid var(--course-line);
+    border-radius: 0 0 16px 16px;
+    background-color: #edf6ee;
+    color: #224c3a;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.classroom :is(.draw-strip, .draw-flow, .draw-formula) {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.classroom :is(.draw-strip, .draw-flow, .draw-formula) > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 8px 13px;
+    border: 1px solid #c6dacc;
+    border-radius: 12px;
+    box-shadow: 0 2px 0 #20493011;
+    background: white;
+    font-weight: 600;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.classroom .draw-strip {
+    gap: 5px;
+}
+
+.classroom .draw-strip > span {
+    flex: 1 1 auto;
+    min-width: 29px;
+    max-width: max(42%, 72px);
+    padding-inline: 9px;
+    border-radius: 9px;
+}
+
+.classroom .draw-flow {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+}
+
+.classroom .draw-flow > span {
+    flex: 0 1 auto;
+}
+
+.classroom .draw-flow svg {
+    flex: none;
+    color: var(--green);
+}
+
+.classroom .draw-formula {
+    gap: 6px 10px;
+    font-size: clamp(16px, 3.4cqi, 22px);
+}
+
+.classroom .draw-formula > span {
+    padding-inline: 8px;
+    background: #ffffffde;
+    border-color: transparent;
+    box-shadow: none;
+    font-weight: 650;
+}
+
+.classroom .draw-formula > span.lit {
+    padding-inline: 15px;
+    font-weight: 750;
+}
+
+.classroom .draw-grid {
+    width: min(100%, 505px);
+    border-spacing: 0;
+    border: 1px solid #c7dccd;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.classroom .draw-grid :is(th, td) {
+    padding: 8px 9px;
+    border-bottom: 1px solid #e3ece4;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.classroom .draw-grid :is(th, td) + :is(th, td) {
+    border-left: 1px solid #e3ece4;
+}
+
+.classroom .draw-grid tr:last-child > * {
+    border-bottom: none;
+}
+
+.classroom .draw-grid th,
+.classroom .draw-grid :where(tr:first-child) > * {
+    background: #e7f2e9;
+    color: #2a5845;
+    font-weight: 650;
+}
+
+.classroom .draw-grid :where(tr:not(:first-child)) > :first-child {
+    font-weight: 600;
+    background: #f3f8f3;
+}
+
+/* 条形的数字单独对齐，小比例数据也能读出精确值。条长由课程数据决定。 */
+.classroom .draw-bars {
+    display: grid;
+    grid-template-columns: fit-content(38%) minmax(0, 1fr) max-content;
+    gap: 10px 13px;
+    width: min(100%, 500px);
+    font-size: 15px;
+}
+
+.classroom .draw-bars > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    font-weight: 500;
+}
+
+@supports not (grid-template-columns: subgrid) {
+    .classroom .draw-bars > div {
+        grid-template-columns: 34% minmax(0, 1fr) 4ch;
+        column-gap: 8px;
+    }
+}
+
+.classroom .draw-bars span {
+    text-align: right;
+}
+
+.classroom .draw-bars i,
+.classroom .draw-bars b {
+    display: block;
+    border-radius: 5px;
+}
+
+.classroom .draw-bars i {
+    height: 14px;
+    background: #deece0;
+    overflow: hidden;
+}
+
+.classroom .draw-bars b {
+    height: 100%;
+    background: #55a482;
+    transform-origin: left;
+}
+
+.classroom .draw-bars .lit {
+    color: var(--course-focus-ink);
+    font-weight: 700;
+}
+
+.classroom .draw-bars .lit b {
+    background: #f5a52c;
+}
+
+.classroom .draw-bars .lost b {
+    background: #ce8661;
+}
+
+.classroom .draw-bars .mystery i {
+    border: 1px dashed #739784;
+}
+
+.classroom .draw-bars .mystery b {
+    visibility: hidden;
+}
+
+.classroom .draw-tree {
+    display: block;
+    width: min(100%, 324px);
+    height: auto;
+}
+
+.classroom .draw-tree path,
+.classroom .draw-tree circle {
+    fill: none;
+    stroke: #8aac94;
+    stroke-width: 2;
+}
+
+.classroom .draw-tree circle {
+    fill: white;
+}
+
+.classroom .draw-tree text {
+    font-size: 15px;
+    font-weight: 650;
+    fill: var(--course-ink);
+    stroke: none;
+}
+
+.classroom .draw-tree .lit circle {
+    fill: var(--course-focus);
+    stroke: #d88a1d;
+}
+
+.classroom .draw-tree .lost circle {
+    fill: var(--course-lost);
+    stroke: #bd6240;
+}
+
+.classroom .draw-tree .mystery circle {
+    fill: #e7f3e9;
+    stroke: var(--green);
+    stroke-dasharray: 4 3;
+}
+
+/* 表格行标题也可能是本帧重点，状态色应覆盖表头与首列底色。 */
+.classroom .illustration :is(span, th, td).lit {
+    background: var(--course-focus);
+    border-color: #e8ac43;
+    color: var(--course-focus-ink);
+    font-weight: 750;
+    box-shadow: inset 0 -3px 0 #eeae43;
+}
+
+.classroom .illustration :is(span, th, td).lost {
+    background: var(--course-lost);
+    border-color: #eeb699;
+    color: var(--course-lost-ink);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+}
+
+.classroom .illustration :is(span, th, td).mystery {
+    color: #126544;
+    background: #e0f3e6;
+    outline: 2px dashed #429268;
+    outline-offset: -3px;
+    font-weight: 750;
+}
+
+.classroom .playback {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.classroom .playback button {
+    min-height: 43px;
+    white-space: nowrap;
+}
+
+.classroom .playback .quiet {
+    font-size: 14px;
+    color: #446151;
+    padding-inline: 9px;
+    gap: 6px;
+}
+
+/* 用文字和图形同步提示状态，图形只装饰按钮，不额外生成可聚焦的控件。 */
+.classroom .playback [data-tutor="play"][aria-pressed]::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 13px;
+    background: var(--green);
+    clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+
+.classroom .playback [data-tutor="play"][aria-pressed="true"]::before {
+    clip-path: polygon(8% 0, 40% 0, 40% 100%, 60% 100%, 60% 0, 92% 0, 92% 100%, 8% 100%);
+}
+
+.classroom .playback [data-tutor="guess"] {
+    margin-right: auto;
+}
+
+.classroom .playback [data-tutor="guess"]::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 16px;
+    border-radius: 9px;
+    background: radial-gradient(circle at 8px 50%, white 5px, transparent 5.5px), #8b9f93;
+}
+
+.classroom .playback [data-tutor="guess"][aria-pressed="true"]::before {
+    background: radial-gradient(circle at 16px 50%, white 5px, transparent 5.5px), var(--green);
+}
+
+.classroom .playback [aria-pressed="true"] {
+    background: #e2f3e8;
+    color: #116944;
+    box-shadow: inset 0 0 0 1px #8fc8a8;
+}
+
+/* 右侧先呈现易错的判断条件，自测确认后才展开答案，页面上已有的个人答题颜色保留。 */
+.classroom .pitfall {
+    margin-bottom: 22px;
+    padding: 15px 17px;
+    border-radius: 14px;
+    background: #fff4df;
+    color: #704416;
+    font-size: 14px;
+}
+
+.classroom .pitfall > b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    color: #8a490a;
+    font-size: 16px;
+}
+
+.classroom .pitfall > b:not(:has(svg))::before {
+    content: "!";
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    background: #ffcc71;
+    color: #713508;
+    border-radius: 50%;
+    font: 800 14px/1 system-ui, sans-serif;
+}
+
+.classroom .challenge-text {
+    margin-block: 10px 14px;
+    color: #284437;
+    font-size: 16px;
+}
+
+.classroom .challenge-options {
+    display: grid;
+    gap: 10px;
+}
+
+.classroom .challenge-options button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 52px;
+    padding: 10px 13px;
+    border: 1px solid #dbe6dd;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.55;
+    transition: border-color .16s, background-color .16s;
+}
+
+.classroom .challenge-options span {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.classroom .challenge-options b {
+    display: grid;
+    flex: 0 0 28px;
+    place-items: center;
+    height: 28px;
+    border-radius: 50%;
+    background: #f0f5f1;
+    color: #4a6457;
+    font: 650 14px/1 system-ui, sans-serif;
+}
+
+.classroom .challenge-options button:disabled {
+    opacity: 1;
+}
+
+.classroom .challenge-options button.right {
+    border-color: #74b58d;
+    background: #eef9f1;
+    color: #115b39;
+}
+
+.classroom .challenge-options button.wrong {
+    border-color: #dfa17a;
+    background: #fff5ed;
+    color: #8a3b17;
+}
+
+.classroom .challenge-options .right b {
+    background: var(--green);
+    color: white;
+}
+
+.classroom .challenge-options .wrong b {
+    background: #ad5026;
+    color: white;
+}
+
+/* 即使关闭颜色，仍用不同的符号区分正确和误选。 */
+.classroom .challenge-options :is(.right, .wrong):not(:has(svg))::after {
+    font: 700 18px/1 system-ui, sans-serif;
+}
+
+.classroom .challenge-options .right:not(:has(svg))::after {
+    content: "✓";
+}
+
+.classroom .challenge-options .wrong:not(:has(svg))::after {
+    content: "×";
+}
+
+.classroom .challenge-note {
+    scroll-margin-block: 80px 18px;
+}
+
+.classroom .challenge-note .feedback {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.classroom .challenge > .actions:not(:empty) {
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+    gap: 9px;
+}
+
+.classroom .challenge > .actions :is(.soft, .primary, .quiet) {
+    min-width: 0;
+    font-size: 14px;
+}
+
+.classroom .challenge > .actions :is(.soft, .primary) {
+    flex: 1 1 auto;
+    padding-inline: 12px;
+}
+
+.lesson-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-block: 22px 8px;
+}
+
+.lesson-footer > a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* 在原生弹窗内取消重复的整组卡片框，避免窄屏中四周留白挤压课件。 */
+#tutor {
+    width: min(780px, 94vw);
+    scroll-padding-top: 68px;
+}
+
+#tutor .dialog-title {
+    gap: 10px;
+}
+
+#tutor .dialog-title h2 {
+    overflow-wrap: anywhere;
+}
+
+#tutor .dialog-body {
+    line-height: 1.75;
+}
+
+#tutor .classroom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+#tutor .classroom > .panel {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+#tutor .classroom .challenge {
+    border-top: 1px solid var(--line);
+    padding-top: 21px;
+    border-radius: 0;
+}
+
+@media (hover: hover) {
+    .classroom [data-frame]:hover,
+    .lesson-footer .quiet:hover {
+        color: var(--green);
+    }
+
+    .classroom [data-frame]:hover b {
+        border-color: var(--green);
+    }
+
+    .classroom .playback .quiet:hover,
+    .classroom .section-head .quiet:hover {
+        background: #e0f1e5;
+    }
+
+    .classroom .challenge-options button:not(:disabled, .right, .wrong):hover {
+        background: var(--wash);
+        border-color: #6cb58d;
+    }
+}
+
+@media (max-width: 925px) {
+    .classroom {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lesson-page > .learn-heading {
+        margin-bottom: 16px;
+    }
+}
+
+@media (max-width: 580px) {
+    .lesson-page > .learn-heading {
+        gap: 5px 10px;
+    }
+
+    .learn-heading > a.quiet,
+    .learn-heading > span {
+        font-size: 13px;
+    }
+
+    .learn-heading > span {
+        padding-inline-start: 10px;
+    }
+
+    .classroom :is(.demonstration, .challenge) {
+        padding: 16px;
+    }
+
+    .classroom .challenge-text,
+    .classroom .scene {
+        font-size: 15px;
+    }
+
+    .classroom .scene {
+        margin-block: 9px 14px;
+        line-height: 1.75;
+    }
+
+    .classroom .pitfall {
+        padding: 13px;
+        margin-bottom: 16px;
+    }
+
+    .classroom .challenge-options button {
+        min-height: 48px;
+        padding: 9px 10px;
+        gap: 8px;
+    }
+
+    .lesson-footer {
+        margin-top: 14px;
+        gap: 8px;
+    }
+
+    .lesson-footer > a {
+        font-size: 14px;
+        padding-inline: 8px;
+    }
+
+    #tutor {
+        width: 96vw;
+        max-height: 93dvh;
+        border-radius: 16px;
+    }
+}
+
+/* 只在课堂实际宽度不足时改成两行播放控制，保留图中每个数值和步骤的全名。 */
+@container lesson-board (max-width: 525px) {
+    .classroom .playback {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        margin-top: 12px;
+    }
+
+    .classroom .playback [data-tutor] {
+        margin: 0;
+        padding-inline: 6px;
+        width: 100%;
+        min-height: 42px;
+        white-space: normal;
+    }
+
+    .classroom .frame-list {
+        margin-bottom: 10px;
+    }
+
+    .classroom [data-frame] {
+        font-size: 13px;
+    }
+
+    .classroom .illustration {
+        font-size: 15px;
+        padding: 14px;
+        min-height: 166px;
+    }
+
+    .classroom .frame-body .explanation {
+        padding: 12px 14px;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .classroom :is(.draw-strip, .draw-flow, .draw-formula) > span {
+        font-size: 14px;
+        min-height: 41px;
+        padding: 6px 8px;
+    }
+
+    .classroom .draw-grid :is(th, td) {
+        padding: 7px 5px;
+        font-size: 14px;
+    }
+
+    .classroom .draw-bars {
+        font-size: 14px;
+        column-gap: 8px;
+    }
+}
+
+@container lesson-board (max-width: 385px) {
+    .classroom .section-head h2 {
+        font-size: 17px;
+    }
+
+    .classroom .section-head > .quiet {
+        font-size: 13px;
+        padding-inline: 8px;
+    }
+
+    .classroom [data-frame] {
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .classroom [data-frame] b {
+        height: 28px;
+        width: 28px;
+        font-size: 13px;
+    }
+
+    .classroom [data-frame]:not(:last-child)::after {
+        top: 17px;
+    }
+
+    .classroom .illustration {
+        min-height: 145px;
+        padding: 12px 9px;
+    }
+
+    .classroom .draw-strip > span {
+        min-width: 25px;
+        min-height: 37px;
+        padding-inline: 5px;
+    }
+
+    .classroom .draw-strip:has(> :nth-child(7)) {
+        gap: 3px;
+    }
+
+    .classroom .draw-strip:has(> :nth-child(7)) > span {
+        font-size: 13px;
+        padding-inline: 3px;
+        min-width: 22px;
+    }
+
+    .classroom .draw-flow {
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    .classroom .draw-flow > span {
+        min-height: 32px;
+        min-width: 48%;
+        padding: 4px 12px;
+    }
+
+    .classroom .draw-flow svg {
+        transform: rotate(90deg);
+        height: 15px;
+        width: 15px;
+    }
+
+    .classroom .draw-formula > span {
+        font-size: 16px;
+        min-height: 36px;
+    }
+
+    .classroom .draw-grid :is(th, td) {
+        font-size: 13px;
+        padding: 7px 3px;
+    }
+
+    .classroom .draw-grid:has(tr > :nth-child(6)) :is(th, td) {
+        font-size: 12px;
+        padding-inline: 2px;
+    }
+}
+
+/* 动画只强调刚出现的图形，不影响图注和交互控件，关闭动效时直接呈现最终值。 */
+@media (prefers-reduced-motion: no-preference) {
+    .classroom .illustration > * {
+        animation: course-reveal .23s ease-out both;
+    }
+
+    .classroom .draw-bars b {
+        animation: course-grow .36s cubic-bezier(.2, .65, .3, 1) both;
+    }
+}
+
+@keyframes course-reveal {
+    from {
+        opacity: .38;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes course-grow {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}

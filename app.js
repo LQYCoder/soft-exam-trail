@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * 个人备考页。所有内容来自随站课件，只有明确点击“向本机提问”才会产生模型请求。
+ * 个人备考页。所有内容来自随站课件，只有在本机版手动选定模型并提问时才发送内容。
  * @author Codex
  * @since 2026/12/23
  */
@@ -38,7 +38,6 @@ let quiz;
 let currentLab;
 let activeTopic = 0;
 let weekOffset = 0;
-let requestController;
 
 /** 只有页面内固定课件和内部模板可以用作标记，作答、代码和模型回复均按纯文本处理。 */
 function escapeText(value) {
@@ -181,6 +180,7 @@ function home() {
         <h1>${title.slice(0, -3)}<span>${title.slice(-3)}</span></h1>
         <p>${caption}</p>
         <div class="hero-actions">${button(finished ? 'report' : 'start', label + icon('arrow'), 'primary')}
+            <a class="hero-learn" href="#map">${icon('book', 19)} 图解学考点</a>
             <span>${icon('time', 17)} ${done ? '已完成 ' + done + ' / 10 题' : '约 20 分钟'}</span></div>
     </section>
     <div class="dashboard">${tasks()}${calendar()}</div>${laboratories()}`;
@@ -189,16 +189,6 @@ function home() {
 /** 教程目录和题库覆盖范围分开呈现，尚无训练题的章节仍可进行口述自测。 */
 function chapterTopics(index) {
     return TOPIC_IDS.filter(id => TOPICS[id].ref.split(' · ').some(part => Number(part.split('.')[0]) === index + 1));
-}
-
-function chapterMap() {
-    return `<div class="page-title"><h1>知识地图</h1>
-        <p>按第 6 版教程整理的 12 章自测卡。点开章节，先口述解法，再核对答案。</p></div>
-        <div class="chapter-grid">${CHAPTERS.map((chapter, index) => `
-            <button class="panel chapter" data-action="chapter" data-value="${index}">
-                <span>第 ${index + 1} 章 · ${chapterTopics(index).length ? '自测与练习' : '口述自测'}</span>
-                <strong>${chapter.name} ${icon('chevron', 17)}</strong>
-                <small>${chapter.goal}</small></button>`).join('')}</div>`;
 }
 
 function openChapter(index) {
@@ -211,6 +201,7 @@ function openChapter(index) {
     const law = index === 9 ? '<a href="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=581" '
         + 'target="_blank" rel="noopener noreferrer">《计算机软件保护条例》第六条</a>' : '';
     openLesson(chapter.name, `<p class="muted">${chapter.sections}</p>
+        ${Tutor.chapterList(index)}
         <h3>口述自测</h3><p>${chapter.check}</p>
         <details><summary>核对参考答案</summary><p>${chapter.explain}</p></details>
         <h3>解题要点</h3><p>${chapter.story}</p>${law}
@@ -227,7 +218,8 @@ function topicRow(id, review) {
     return `<div class="topic">
         <div><strong>${topic.name}</strong> <small>${status}</small>
             <p>${review ? '易错点 · ' + topic.trap : '第 6 版 · ' + topic.ref}</p></div>
-        <div class="actions">${reference}${topic.lab ? button('lab', '做实验', 'quiet', topic.lab) : ''}
+        <div class="actions">${Tutor.link('topic-' + id)}${reference}
+            ${topic.lab ? button('lab', '做实验', 'quiet', topic.lab) : ''}
             ${button(action, action === 'variant' ? '练变式' : '做一题', 'soft', id)}</div>
     </div>`;
 }
@@ -273,15 +265,16 @@ function reviewPage() {
 
 function render() {
     const routes = new Map([
-        ['#map', chapterMap], ['#practice', practice], ['#review', reviewPage],
+        ['#map', Tutor.overview], ['#practice', practice], ['#review', reviewPage],
         ['#bank', StudyHub.bankPage], ['#exam', StudyHub.examPage]
     ]);
     if (StudyHub.running() && location.hash !== '#exam') {
         window.history.replaceState(null, '', '#exam');
     }
-    const page = routes.get(location.hash) || home;
+    const page = Tutor.routed() ? Tutor.page : routes.get(location.hash) || home;
+    const current = page === home ? '#home' : page === Tutor.page ? '#map' : location.hash;
     document.querySelectorAll('nav a').forEach(link => {
-        if (link.hash === (page === home ? '#home' : location.hash)) {
+        if (link.hash === current) {
             link.setAttribute('aria-current', 'page');
         } else {
             link.removeAttribute('aria-current');
@@ -290,10 +283,12 @@ function render() {
     const warning = temporary ? '<p class="notice">浏览器存储不可用，本次练习只在当前页面保留。</p>' : '';
     MAIN.innerHTML = warning + page();
     StudyHub.afterRender();
+    Tutor.afterRender();
 }
 
 /** 原生对话框负责焦点约束、Esc 与关闭时的焦点恢复。 */
 function openPanel(dialog, title, html) {
+    Tutor.stop();
     const headingId = dialog.id + '-title';
     dialog.innerHTML = `<div class="dialog-title"><h2 id="${headingId}" tabindex="-1">${title}</h2>
         <button class="close" data-action="close" aria-label="关闭">${icon('close', 22)}</button></div>
@@ -350,7 +345,8 @@ function askQuestion() {
         </label>`).join('');
     openLesson(category, `<div class="section-head muted">
         <span>${type} · ${quiz.position + 1} / ${quiz.queue.length}</span>
-        ${button('coach', icon('spark', 17) + ' 提示', 'quiet')}</div>
+        <div class="question-tools">${Tutor.link('topic-' + activeTopic)}
+            ${button('coach', icon('spark', 17) + ' 提示', 'quiet')}</div></div>
         <h3 class="stem">${escapeText(question.stem)}</h3>${code}
         <form id="question-form"><fieldset aria-label="作答">${fields}
             <label class="unsure"><input type="checkbox" id="unsure">不确定，加入复习</label>
@@ -462,83 +458,24 @@ function advance() {
 }
 
 function coach() {
+    if (StudyHub.running()) {
+        return;
+    }
     const inQuestion = LESSON.open && LESSON.querySelector('#question-form');
+    if (!inQuestion && Tutor.routed()) {
+        Tutor.ask();
+        return;
+    }
     const id = inQuestion ? activeTopic : TOPIC_IDS.find(needsReview) ?? TOPIC_IDS.find(id => !isAnswered(id)) ?? 0;
-    const topic = TOPICS[id];
-    const question = inQuestion ? currentQuestion() : topic.pair[0];
-    const options = question.options?.join(' / ') || question.fields.map(field => field[0]).join('；');
     // 请求提示即视为本题接受过辅助，用户可以在提交前取消复习标记。
     if (inQuestion && !quiz.graded) {
         inQuestion.querySelector('#unsure').checked = true;
     }
-    const reference = question.why || question.fields.map(field => field[2]).join(' ');
-    const context = inQuestion && quiz.graded ? '参考解析为“' + reference + '”。' : '';
-    const task = inQuestion && quiz.graded ? '用另一个例子讲解我的易错点' : '先只给一步提示，不直接给出答案';
-    const prompt = `我在备考软考中级软件设计师，有软件开发基础。请围绕${topic.name}，${task}，最后问一个自测问题。
-${question.stem}
-${question.code || ''}
-${options}
-${context}`;
-    const local = location.origin === LOCAL_SITE;
-    // 网页托管版与文件版都只提供可复制的文本，不能从公网页面访问访客的本机模型。
-    const edition = location.protocol === 'file:' ? '离线文件版' : '在线版';
-    const localControl = local ? button('send', '向本机提问', 'primary')
-        : `<small>${edition}可复制问题给你常用的模型。直连 Ollama 需使用本机服务版。</small>`;
-    openPanel(OVERLAY, 'AI 助教 · ' + topic.name, `
-        <div class="feedback"><b>预置提示</b><p>${topic.hint}</p></div>
-        <label class="field">编辑提问
-            <textarea id="prompt" maxlength="2000" rows="6">${escapeText(prompt)}</textarea></label>
-        <div class="actions">${button('copy', icon('copy', 16) + '复制问题')}${localControl}</div>
-        <p class="muted">${local ? '仅手动提问时发送上框内容。' : '本站不会自动发送问题。'}
-            请勿填写个人信息，AI 回答不参与判分。</p>
-        <div role="status" id="model-result"></div>`);
-}
-
-async function copyPrompt() {
-    const box = OVERLAY.querySelector('#prompt');
-    try {
-        await navigator.clipboard.writeText(box.value);
-        OVERLAY.querySelector('#model-result').textContent = '已复制，可粘贴到你常用的 AI 对话中。';
-    } catch {
-        box.select();
-        const result = OVERLAY.querySelector('#model-result');
-        if (result) {
-            result.textContent = '浏览器限制自动复制，已选中问题，请手动复制。';
-        }
-    }
-}
-
-/** 只把用户预览并主动提交的文本发给同源本机服务，模型返回值永远不进入 HTML。 */
-async function askModel(control) {
-    const result = OVERLAY.querySelector('#model-result');
-    const prompt = OVERLAY.querySelector('#prompt').value.trim();
-    if (!prompt || requestController || location.origin !== LOCAL_SITE) {
-        result.textContent = '请检查问题内容与本机服务状态。';
-        return;
-    }
-    const controller = new AbortController();
-    requestController = controller;
-    control.disabled = true;
-    result.textContent = '本机模型正在思考，关闭窗口可取消。';
-    try {
-        const response = await fetch('/api/hints', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt }), signal: controller.signal
-        });
-        const data = await response.json();
-        result.textContent = response.ok ? '模型回复（请核对）\n' + data.answer : data.userMessage;
-    } catch {
-        result.textContent = '没有收到本机回复，可以使用上方预置提示或复制问题。';
-    } finally {
-        control.disabled = false;
-        if (requestController === controller) {
-            requestController = null;
-        }
-    }
+    Assistant.topic(id, inQuestion ? quiz.versions[quiz.position] : 0, Boolean(inQuestion && quiz.graded));
 }
 
 function about() {
-    openPanel(OVERLAY, '内容与考试说明', `<p>本网站有 12 张章节卡、8 个实验和两科训练。
+    openPanel(OVERLAY, '内容与考试说明', `<p>本网站有 12 章图解课、8 个实验和两科训练。
         20 分钟是入门诊断建议时长。模考采用历年题型和 2026 年下半年考务时限，试卷为原创。
         历年题按公开资料整理，出处见各题。</p>
         <p>知识点参照 <a href="https://www.tup.com.cn/booksCenter/book_11648901.html"
@@ -586,8 +523,9 @@ const ACTIONS = {
     chapter: value => openChapter(Number(value)),
     lab: value => showLab(value),
     coach, about, profile, advance,
-    copy: copyPrompt,
-    send: (value, control) => askModel(control),
+    copy: () => Assistant.copy(),
+    send: (value, control) => Assistant.send(control, false),
+    glm: (value, control) => Assistant.send(control, true),
     previous: () => shiftWeek(-1),
     'next-week': () => shiftWeek(1)
 };
@@ -613,14 +551,15 @@ OVERLAY.addEventListener('close', () => {
         return;
     }
     OVERLAY.replaceChildren();
-    requestController?.abort();
-    requestController = null;
+    Assistant.cancel();
 });
 window.addEventListener('hashchange', () => {
+    document.querySelector('#tutor').close();
     OVERLAY.close();
     LESSON.close();
     render();
     MAIN.focus();
+    Assistant.visit();
     window.scrollTo(0, 0);
 });
 window.addEventListener('storage', event => {
@@ -628,6 +567,7 @@ window.addEventListener('storage', event => {
         records = TOPIC_IDS.map(loadRecord);
         days = readDays();
         StudyHub.refresh();
+        Tutor.refresh();
         render();
     }
 });
@@ -635,7 +575,11 @@ document.querySelectorAll('[data-icon]').forEach(node => {
     node.innerHTML = icon(node.dataset.icon, node.dataset.icon === 'fox' ? 39 : 18);
 });
 // 等所有本地课件和拓展模块加载完毕后再读取模考续答状态。
-document.addEventListener('DOMContentLoaded', render);
+document.addEventListener('DOMContentLoaded', () => {
+    Tutor.refresh();
+    render();
+    Assistant.visit();
+});
 
 /** 实验只改变当前会话中的图解，不增加诊断分数或答题数。 */
 const LAB_NODES = { A: ['B', 'C'], B: ['D', 'E'], C: [null, 'F'], D: [], E: [], F: [] };
