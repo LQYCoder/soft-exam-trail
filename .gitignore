@@ -1,0 +1,12 @@
+# 忽略开发环境、临时工具和本机配置，避免提交凭据、个人数据及构建缓存。
+.DS_Store
+.env
+.env.*
+.tools/
+node_modules/
+*.log
+*.pem
+*.key
+coverage/
+playwright-report/
+test-results/

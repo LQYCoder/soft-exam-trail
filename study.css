@@ -1,0 +1,310 @@
+/* 与首页采用相同的任务色，计时与答案状态同时以文字提示。 */
+nav a, .brand, .assistant {
+    white-space: nowrap;
+}
+.top-inner {
+    gap: clamp(25px, 4vw, 66px);
+}
+nav {
+    gap: clamp(20px, 2.2vw, 34px);
+}
+.schedule {
+    background: #fce9df;
+    color: #864a2d;
+}
+.deadlock {
+    background: #e5edff;
+    color: #435c86;
+}
+.knapsack {
+    background: #ecf3d9;
+    color: #556527;
+}
+.strategy {
+    background: #dbf2f1;
+    color: #255e5e;
+}
+.bank-top, .bank-row, .exam-bar {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+}
+.bank-top {
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+.bank-top select {
+    margin-right: auto;
+}
+select {
+    color: var(--ink);
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: white;
+    border: 1px solid #cadcd2;
+}
+.bank-row {
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+}
+.bank-row strong {
+    display: block;
+    font-size: 17px;
+    margin: 4px 0;
+}
+.bank-row small, .bank-row a, .setup a {
+    color: var(--green);
+}
+.bank-row .actions {
+    flex-shrink: 0;
+}
+.workbook, .setup .summary, .setup .actions, .filters, .exam-sheet .actions, .language, .setup p {
+    margin-block: 18px;
+}
+.setup legend {
+    font-weight: 650;
+    margin-block: 12px;
+}
+.setup {
+    max-width: 880px;
+}
+.setup .option {
+    font-size: 15px;
+}
+.setup .option b {
+    line-height: 2;
+    font-family: inherit;
+}
+.setup a:hover, .bank-row a:hover {
+    text-decoration: underline;
+}
+#drill-feedback .feedback {
+    margin-bottom: 14px;
+}
+.dialog-body:has(#drill-feedback) .field, .exam-sheet .field {
+    font-size: 16px;
+}
+#lesson:has(.case-material) {
+    width: min(840px, 94vw);
+}
+.testing .top, .testing footer {
+    display: none;
+}
+.testing #main {
+    padding-top: 0;
+}
+.exam-bar {
+    position: sticky;
+    top: 0;
+    background: #f7f9f6;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+    margin-bottom: 20px;
+    z-index: 2;
+    line-height: 1.35;
+}
+.exam-bar strong {
+    font-size: 20px;
+}
+#exam-time {
+    font-size: 21px;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+}
+.exam-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 358px;
+    align-items: start;
+    gap: 22px;
+    margin-bottom: 36px;
+}
+.exam-sheet .stem {
+    margin-bottom: 22px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.exam-sheet input {
+    scroll-margin-top: 95px;
+}
+.exam-side {
+    position: sticky;
+    top: 94px;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    padding: 20px;
+}
+.exam-side .language {
+    margin-top: 0;
+}
+.language .actions {
+    margin-top: 12px;
+}
+.language button {
+    padding-inline: 10px;
+    font-size: 14px;
+}
+.jump-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 7px;
+    margin: 14px 0;
+}
+.jump-grid.cases {
+    grid-template-columns: repeat(2, 1fr);
+}
+.jump-grid button {
+    position: relative;
+    line-height: 1.2;
+    text-align: center;
+    font-size: 14px;
+    padding: 7px 0;
+    border: 1px solid var(--line);
+    color: #325247;
+    border-radius: 8px;
+}
+.jump-grid .answered {
+    background: #d8f0e0;
+    color: #135a41;
+}
+.jump-grid .viewing, .jump-grid button:hover {
+    border-color: var(--green);
+    box-shadow: inset 0 0 0 1px var(--green);
+}
+.jump-grid .flagged::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ee9224;
+}
+#exam-submit {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+}
+#submit-note {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 980px) {
+    .top-inner {
+        gap: 12px;
+    }
+    nav {
+        gap: 14px;
+    }
+    nav a {
+        font-size: 14px;
+    }
+    .tools {
+        gap: 9px;
+    }
+    .divider {
+        display: none;
+    }
+    .exam-layout {
+        grid-template-columns: minmax(0, 1fr) 292px;
+        gap: 14px;
+    }
+    .jump-grid {
+        grid-template-columns: repeat(7, 1fr);
+    }
+}
+@media (max-width: 840px) {
+    .top-inner {
+        height: auto;
+        flex-wrap: wrap;
+        padding-top: 8px;
+        gap: 0;
+    }
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        height: 46px;
+        gap: 10px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+    .exam-layout {
+        display: block;
+    }
+    .exam-side {
+        position: static;
+        max-height: none;
+        margin-top: 14px;
+    }
+    .jump-grid {
+        grid-template-columns: repeat(9, 1fr);
+    }
+}
+@media (max-width: 605px) {
+    .filters {
+        gap: 6px;
+    }
+    .filters button, .filters > a, .bank-row button {
+        padding: 7px 10px;
+        font-size: 14px;
+    }
+    .bank-row, .workbook .section-head {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .bank-row strong {
+        font-size: 16px;
+    }
+    .bank-row .actions {
+        margin-left: auto;
+    }
+    .bank-top {
+        gap: 8px;
+    }
+    .exam-bar {
+        padding: 8px 0;
+        font-size: 12px;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+    .exam-bar strong, #exam-time {
+        font-size: 15px;
+        display: block;
+    }
+    .exam-bar small, .exam-bar .quiet {
+        font-size: 12px;
+    }
+    .exam-sheet .stem {
+        font-size: 16px;
+    }
+    .exam-sheet, .exam-side {
+        padding: 15px;
+    }
+    .jump-grid {
+        grid-template-columns: repeat(7, 1fr);
+    }
+    .jump-grid button {
+        min-height: 35px;
+    }
+    .setup .result-tile strong {
+        font-size: 20px;
+    }
+}
+@media (max-width: 520px) {
+    nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        height: auto;
+        gap: 0;
+        margin-top: 6px;
+    }
+    nav a {
+        min-height: 35px;
+    }
+    nav a[aria-current]::after {
+        width: 34px;
+        height: 3px;
+    }
+}

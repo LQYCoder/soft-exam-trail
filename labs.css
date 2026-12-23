@@ -1,0 +1,262 @@
+/* 只作用于第二组实验弹窗，沿用复习站的色板和原生按钮焦点。 */
+.sim-lab [data-extra] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 38px;
+    padding: 7px 13px;
+    border: 1px solid #d5e2d8;
+    border-radius: 10px;
+    background: white;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sim-lab [data-extra^="answer"] {
+    min-width: 40px;
+}
+
+.sim-answer {
+    scroll-margin-bottom: 14px;
+}
+
+.sim-lab [aria-pressed="true"] {
+    color: white;
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.sim-lab [data-extra]:hover:not([aria-disabled="true"]) {
+    border-color: var(--green);
+}
+
+.sim-lab .lab-canvas {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sim-lab .lab-tools {
+    margin-top: 12px;
+}
+
+.sim-lab .lab-tools:first-child {
+    margin-top: 0;
+}
+
+.sim-tip:not(:empty) {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #e9f2eb;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.sim-tip b {
+    color: var(--green);
+}
+
+.sim-policies {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sim-policies [data-extra] {
+    padding-inline: 3px;
+    flex-direction: column;
+    line-height: 1.4;
+    gap: 2px;
+}
+
+.sim-policies small {
+    color: inherit;
+    font-weight: 400;
+}
+
+.sim-gantt {
+    display: flex;
+    position: relative;
+    margin: 18px 8px 25px;
+}
+
+.sim-gantt b {
+    position: relative;
+    min-width: 0;
+    line-height: 36px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 1px #fff9;
+}
+
+.sim-gantt small,
+.sim-gantt span {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    transform: translateX(-50%);
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+.sim-gantt span {
+    left: 100%;
+}
+
+.sim-gantt .job-A {
+    background: #bce6cf;
+}
+
+.sim-gantt .job-B {
+    background: #ffe0a3;
+}
+
+.sim-gantt .job-C {
+    background: #d7d1f9;
+}
+
+.sim-gantt .job-D {
+    background: #bcdff6;
+}
+
+.sim-lab .lab-table th,
+.sim-lab .lab-table td {
+    padding: 4px 0;
+}
+
+.sim-lab .lab-table td:last-child {
+    font-weight: 700;
+    color: var(--green);
+}
+
+.sim-locks {
+    display: grid;
+    grid-template-columns: 1fr minmax(60px, 22%) 1fr;
+    align-items: center;
+    margin: 18px 0;
+}
+
+.sim-locks div {
+    padding: 8px 2px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #bedccb;
+}
+
+.sim-locks span {
+    line-height: 2.8;
+    font-weight: 600;
+}
+
+.sim-locks b,
+.sim-locks strong {
+    display: block;
+    color: var(--green);
+}
+
+.sim-locks b {
+    font-size: 20px;
+}
+
+.sim-locks.blocked div {
+    border-color: #e39e6d;
+    background: #fff7ed;
+}
+
+.sim-locks.blocked span,
+.sim-locks.blocked strong {
+    color: #993e18;
+}
+
+.sim-bag {
+    width: 100%;
+    table-layout: fixed;
+    margin: 14px 0;
+    border-spacing: 3px;
+}
+
+.sim-bag th:first-child {
+    width: 36px;
+}
+
+.sim-bag td {
+    border-radius: 9px;
+    padding: 0;
+    color: var(--muted);
+}
+
+.sim-bag [data-extra] {
+    width: 100%;
+    padding: 4px 0;
+    border-radius: 8px;
+}
+
+.sim-bag td.sim-reference,
+.sim-bag .sim-reference button {
+    background: #ffe2a8;
+    color: #704212;
+    border-color: transparent;
+}
+
+.sim-code {
+    margin-top: 14px;
+    background: #193629;
+    color: #e3f5e7;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: left;
+}
+
+.sim-code code {
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font: 13px/1.6 ui-monospace, monospace;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.sim-code .running {
+    color: #ffe7a4;
+    background: #325445;
+    box-shadow: inset 3px 0 #ffc363;
+}
+
+@media (max-width: 480px) {
+    .sim-lab [data-extra] {
+        padding-inline: 7px;
+        font-size: 13px;
+    }
+
+    .sim-policies [data-extra],
+    .sim-bag [data-extra] {
+        font-size: 12px;
+        padding-inline: 1px;
+    }
+
+    .sim-policies small {
+        font-size: 11px;
+    }
+
+    .sim-lab .lab-tools {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .sim-bag {
+        border-spacing: 2px;
+        font-size: 12px;
+    }
+
+    .sim-lab .lab-table th,
+    .sim-lab .lab-table td {
+        font-size: 13px;
+    }
+
+    .sim-code code {
+        padding-inline: 6px;
+        font-size: 12px;
+    }
+}

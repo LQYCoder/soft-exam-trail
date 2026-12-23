@@ -1,0 +1,114 @@
+/* 图表、代码都保留题面宽度。窄屏只滚动材料内部，不把右侧作答区挤出屏幕。 */
+.case-material {
+    min-width: 0;
+    max-width: 100%;
+    margin: 1rem 0;
+    color: var(--ink, #1c342c);
+}
+.case-material figure {
+    max-width: 100%;
+    margin: 0;
+}
+.case-material figure + figure {
+    margin-top: 1rem;
+}
+.case-material figcaption {
+    margin: 0 0 .5rem;
+    color: #3b6354;
+    font-size: 14px;
+    font-weight: 650;
+}
+.case-material .case-scroll {
+    max-width: 100%;
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+    background: white;
+    border: 1px solid #dce7df;
+    border-radius: 12px;
+}
+.case-material .case-scroll:focus-visible {
+    outline: 3px solid #2d9876;
+    outline-offset: 2px;
+}
+.case-material table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.case-material th,
+.case-material td {
+    padding: 10px 14px;
+    border: 0;
+}
+.case-material tr + tr {
+    border-top: 1px solid var(--line, #e2e9e3);
+}
+.case-material th {
+    width: 24%;
+    white-space: nowrap;
+    background: #eff7f1;
+    color: #215942;
+    font-weight: 600;
+}
+.case-material pre {
+    margin: 0;
+    min-width: max-content;
+    overflow: visible;
+    padding: 14px 16px;
+    border-radius: 0;
+    color: #f6faef;
+    background: #153b31;
+    font: 14px/1.65 ui-monospace, "SFMono-Regular", Consolas, monospace;
+    white-space: pre;
+}
+.case-material code {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+}
+
+/* 节点、数据流及文字分别设色，虚线与实线同时保留形状差异。 */
+.case-material svg {
+    display: block;
+    width: 100%;
+    min-width: 540px;
+    max-width: 720px;
+    height: auto;
+    padding: 8px;
+    margin-inline: auto;
+}
+.case-material svg text {
+    fill: #344d47;
+    font-size: 14px;
+    text-anchor: middle;
+}
+.case-material .case-labels text {
+    fill: #114935;
+    font-size: 15px;
+    font-weight: 650;
+}
+.case-material .case-nodes {
+    fill: #eff8f2;
+    stroke: #398363;
+    stroke-width: 1.5;
+}
+.case-material .case-edges {
+    fill: none;
+    stroke: #4d675d;
+    stroke-width: 1.5;
+}
+.case-material .case-arrows {
+    fill: #4d675d;
+}
+@media (max-width: 580px) {
+    .case-material th,
+    .case-material td {
+        padding: 8px 10px;
+    }
+    .case-material pre {
+        font-size: 13px;
+    }
+}
